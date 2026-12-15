@@ -158,7 +158,8 @@ body.history-collapsed .sidebar { width: 0; flex-basis: 0; padding-left: 0; padd
 .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
 .brand-icon { object-fit: contain; display: block; }
 .brand-name { letter-spacing: -.06em; font-size: 27px; line-height: 1; font-weight: 650; }
-.brand-name span { color: var(--sidebar-accent); font-weight: 400; }
+.brand-name .brand-dot { color: #f22a43; font-weight: 850; margin: 0 .025em; }
+.brand-name .brand-ai { color: #f22a43; font-weight: 850; letter-spacing: -.045em; }
 .brand-caption { font-family: var(--mono); font-size: .5625rem; letter-spacing: .12em; color: var(--sidebar-muted); white-space: nowrap; }
 .new-chat-button { display: flex; align-items: center; gap: 9px; background: var(--action); border: 1px solid var(--action-edge); padding: 11px 12px; color: var(--action-ink); width: 100%; min-height: 45px; border-radius: 10px; font-size: .8125rem; font-weight: 600; transition: background .15s; white-space: nowrap; }
 .new-chat-button:hover { background: var(--action-hover); }
@@ -593,7 +594,7 @@ body.history-collapsed .toast { left: calc(50% + var(--rail-width) / 2); }
     <aside class="sidebar" id="sidebar" aria-label="Conversations">
       <div class="brand-row">
         <div class="brand">
-          <span class="brand-name">Naul<span>AI</span></span>
+          <span class="brand-name" aria-label="Naul AI">Naul<span class="brand-dot" aria-hidden="true">.</span><span class="brand-ai">AI</span></span>
           <span class="brand-caption">PERSONAL WORKSPACE</span>
         </div>
         <button class="icon-button sidebar-close" id="close-sidebar" aria-label="Close conversations" data-icon="close"></button>
