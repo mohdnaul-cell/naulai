@@ -339,10 +339,11 @@ body.history-collapsed .sidebar { width: 0; flex-basis: 0; padding-left: 0; padd
 .mini-brand { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel-soft); color: var(--accent); border: 1px solid var(--line); border-radius: 7px; }
 .mini-brand svg { width: 14px; height: 14px; }
 .character-count { font-variant-numeric: tabular-nums; margin-left: 4px; }
-.send-button { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 44px; min-width: 95px; background: var(--action); color: var(--action-ink); border: 1px solid var(--action-edge); font-size: .8125rem; font-weight: 550; border-radius: 10px; padding: 10px 15px; }
-.send-button:hover { background: var(--action-hover); }
-.send-button:disabled { background: var(--panel-soft); color: var(--muted); border-color: var(--line); }
-.send-button-icon svg { width: 17px; height: 17px; }
+.send-button { display: flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; min-width: 44px; background: var(--action); color: var(--action-ink); border: 1px solid var(--action-edge); font-size: .8125rem; font-weight: 550; border-radius: 50%; padding: 0; transition: background .15s, opacity .15s; }
+.send-button:not(:disabled):hover { background: var(--action-hover); }
+.send-button:disabled { background: var(--action); color: var(--action-ink); border-color: var(--action-edge); }
+.send-button:disabled .send-button-icon { opacity: .7; }
+.send-button-icon svg { width: 20px; height: 20px; stroke-width: 2.1; }
 .send-button.stopping { background: var(--panel-soft); color: var(--ink); border-color: var(--line); }
 .send-button.stopping .send-button-icon { display: none; }
 .send-button.stopping:hover { background: var(--line); }
@@ -545,7 +546,7 @@ body.history-collapsed .toast { left: calc(50% + var(--rail-width) / 2); }
   .composer textarea { font-size: .9375rem; max-height: 140px; line-height: 1.7; }
   .composer-toolbar { margin-top: 11px; }
   .composer-meta { font-size: .625rem; gap: 7px; }
-  .send-button { min-height: 44px; min-width: 84px; padding: 9px 12px; }
+  .send-button { min-height: 44px; min-width: 44px; padding: 0; }
   .composer-footnote { margin-top: 10px; justify-content: center; font-size: .5625rem; }
   .history-footnote { display: none; }
   .message { padding-bottom: 25px; }
@@ -595,7 +596,7 @@ body.history-collapsed .toast { left: calc(50% + var(--rail-width) / 2); }
       <div class="brand-row">
         <div class="brand">
           <span class="brand-name" aria-label="Naul AI">Naul<span class="brand-dot" aria-hidden="true">.</span><span class="brand-ai">AI</span></span>
-          <span class="brand-caption">PERSONAL WORKSPACE</span>
+          <span class="brand-caption">THINK BEYOND.</span>
         </div>
         <button class="icon-button sidebar-close" id="close-sidebar" aria-label="Close conversations" data-icon="close"></button>
       </div>
@@ -637,7 +638,7 @@ body.history-collapsed .toast { left: calc(50% + var(--rail-width) / 2); }
         <section class="welcome" id="welcome" aria-labelledby="welcome-title">
           <div class="welcome-heading">
             <div class="welcome-copy">
-              <p class="welcome-eyebrow"><span aria-hidden="true"></span>YOUR PERSONAL AI WORKSPACE</p>
+              <p class="welcome-eyebrow"><span aria-hidden="true"></span>IDEAS, UNBOXED.</p>
               <h1 id="welcome-title">Let’s build<br><span>what’s next.</span></h1>
               <p class="welcome-description">A clear thought. A first draft. A different direction.<br class="desktop-break"> One space to bring it all together.</p>
             </div>
@@ -671,7 +672,7 @@ body.history-collapsed .toast { left: calc(50% + var(--rail-width) / 2); }
             <textarea id="composer" rows="1" maxlength="6000" placeholder="Ask a question. Start something." autocomplete="off" spellcheck="true" aria-describedby="composer-help"></textarea>
             <div class="composer-toolbar">
               <div class="composer-meta"><span class="mini-brand" data-icon="terminal" aria-hidden="true"></span><span id="composer-model">Preview</span><span class="character-count" id="character-count" hidden></span></div>
-              <button class="send-button" id="send-button" type="submit" disabled><span id="send-button-label">Send</span><span class="send-button-icon" data-icon="arrow-up" aria-hidden="true"></span><span class="stop-symbol" id="stop-symbol" aria-hidden="true" hidden></span></button>
+              <button class="send-button" id="send-button" type="submit" disabled><span class="sr-only" id="send-button-label">Send</span><span class="send-button-icon" data-icon="arrow-up" aria-hidden="true"></span><span class="stop-symbol" id="stop-symbol" aria-hidden="true" hidden></span></button>
             </div>
           </form>
           <div class="composer-footnote" id="composer-help"><span><kbd>Enter</kbd> to send <span class="footnote-divider">·</span> <kbd>Shift + Enter</kbd> for a new line</span><span class="history-footnote" id="history-footnote">Saved in this browser</span></div>
